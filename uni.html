@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Reel</title>
+
+<style>
+body {
+  margin: 0;
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Thumbnail */
+.thumbnail {
+  width: 230px;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transition: 0.3s;
+}
+.thumbnail:hover {
+  transform: scale(1.05);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: black;
+}
+
+/* Reel */
+.reel {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Text */
+.text {
+  color: white;
+  text-align: center;
+  z-index: 2;
+}
+
+.text h1 {
+  font-size: 3em;
+  margin: 0;
+  animation: fadeIn 1.5s ease;
+}
+
+.text h2 {
+  font-size: 2em;
+  margin: 10px 0;
+  animation: fadeIn 2s ease;
+}
+
+.text p {
+  font-size: 1.3em;
+  animation: fadeIn 2.5s ease;
+}
+
+/* Glow */
+.glow {
+  text-shadow: 0 0 10px rgba(255,255,255,0.8),
+               0 0 20px rgba(255,255,255,0.6);
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Fade */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px);}
+  to { opacity: 1; }
+}
+
+/* Cake */
+.cake-container {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cake {
+  width: 140px;
+  height: 80px;
+  background: #ff4000;
+  border-radius: 12px;
+  position: relative;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.cream {
+  position: absolute;
+  top: -20px;
+  left: 10px;
+  width: 120px;
+  height: 30px;
+  background: #fff;
+  border-radius: 15px;
+  animation: drip 3s infinite ease-in-out;
+}
+
+@keyframes drip {
+  0%,100% { height: 30px; }
+  50% { height: 35px; }
+}
+
+.candle {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 30px;
+  background: pink;
+  border-radius: 5px;
+}
+
+.flame {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 18px;
+  background: radial-gradient(circle, #ffeb3b 40%, #ff9800 70%);
+  border-radius: 50%;
+  animation: flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: translateX(-50%) scale(1); opacity: 1; }
+  to { transform: translateX(-50%) scale(1.2); opacity: 0.8; }
+}
+
+/* Close */
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 30px;
+  color: white;
+  cursor: pointer;
+  z-index: 3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Thumbnail -->
+<img src="https://picsum.photos/400/700" class="thumbnail" onclick="openReel()">
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="reel" id="reel">
+    <div class="close" onclick="closeReel()">×</div>
+
+    <div class="text">
+      <h1 class="glow">Happy Birthday 🎉</h1>
+      <h2>My Friend 💖</h2>
+      <p>May all your dreams come true ✨</p>
+    </div>
+
+    <!-- 🎂 Cake -->
+    <div class="cake-container">
+      <div class="cake">
+        <div class="cream"></div>
+        <div class="candle">
+          <div class="flame"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<button onclick="createHearts()">Create Hearts</button>
+
+
+<script>
+function openReel() {
+  document.getElementById("modal").style.display = "flex";
+  createHearts();
+}
+
+function closeReel() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function createHearts() {
+  const reel = document.getElementById("reel");
+
+  document.querySelectorAll(".heart").forEach(e => e.remove());
+
+  for (let i = 0; i < 30; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    reel.appendChild(heart);
+  }
+}
+</script>
+
+</body>
+</html>
